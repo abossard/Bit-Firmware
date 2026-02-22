@@ -93,6 +93,14 @@ GameSplashScreen::GameSplashScreen(Games current) : currentGame(current){
 			gameUIPath.append("Sparkly/");
 			break;
 		}
+		case Games::TowerDefense:{
+			gameUIPath.append("Resistron/");
+			break;
+		}
+		case Games::Connect4:{
+			gameUIPath.append("Resistron/");
+			break;
+		}
 		case Games::COUNT:
 		default:{
 			break;

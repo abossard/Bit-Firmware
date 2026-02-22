@@ -23,6 +23,7 @@ uint8_t MainMenu::lastCursor = 0;
 
 struct Entry {
 	const char* icon;
+	const char* badge = nullptr;
 	RobotData rob = { Robot::COUNT, Token::COUNT };
 	Games game = Games::COUNT;
 };
@@ -46,6 +47,8 @@ static constexpr Entry MenuEntries[] = {
 		{ .icon = "Planck", .rob = { .token = Token::Planck }, .game = Games::Planck },
 		{ .icon = "Dusty", .rob = { .token = Token::Dusty }, .game = Games::Dusty },
 		{ .icon = "Sparkly", .rob = { .token = Token::Sparkly }, .game = Games::Sparkly },
+		{ .icon = "Resis", .badge = "TD", .game = Games::TowerDefense },
+		{ .icon = "Resis", .badge = "C4", .game = Games::Connect4 },
 };
 
 std::optional<RobotManager::Event> MainMenu::gmEvt = std::nullopt;
@@ -368,6 +371,27 @@ void MainMenu::buildUI(){
 		auto item = new MenuItem(itemCont, path, pathGrayscale, locked);
 		lv_obj_add_flag(*item, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
 		lv_group_add_obj(inputGroup, *item);
+
+		if(entry.badge != nullptr){
+			auto badge = lv_obj_create(*item);
+			lv_obj_add_flag(badge, LV_OBJ_FLAG_FLOATING);
+			lv_obj_clear_flag(badge, LV_OBJ_FLAG_CLICKABLE);
+			lv_obj_set_size(badge, 22, 12);
+			lv_obj_set_pos(badge, 8, 24);
+			lv_obj_set_style_bg_color(badge, lv_color_black(), 0);
+			lv_obj_set_style_bg_opa(badge, LV_OPA_80, 0);
+			lv_obj_set_style_border_color(badge, lv_color_white(), 0);
+			lv_obj_set_style_border_opa(badge, LV_OPA_80, 0);
+			lv_obj_set_style_border_width(badge, 1, 0);
+			lv_obj_set_style_radius(badge, 2, 0);
+			lv_obj_set_style_pad_all(badge, 0, 0);
+
+			auto label = lv_label_create(badge);
+			lv_obj_clear_flag(label, LV_OBJ_FLAG_CLICKABLE);
+			lv_label_set_text(label, entry.badge);
+			lv_obj_center(label);
+			lv_obj_set_style_text_color(label, lv_color_white(), 0);
+		}
 
 		items.push_back(item);
 		if(entry.rob.robot != Robot::COUNT || entry.rob.token != Token::COUNT){

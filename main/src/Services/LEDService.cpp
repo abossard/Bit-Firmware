@@ -29,7 +29,9 @@ static const std::unordered_map<Games, std::unordered_set<Input::Button>> GameBu
 		{ Games::Charlie,     { ALL }},
 		{ Games::Planck,      { LR,                BtnA, Input::Button::B }},
 		{ Games::Dusty,       { BtnA }},
-		{ Games::Sparkly,     { LR,                BtnA, Input::Button::B }}
+		{ Games::Sparkly,     { LR,                BtnA, Input::Button::B }},
+		{ Games::TowerDefense,{ LR,                BtnA, Input::Button::B }},
+		{ Games::Connect4,    { LR,                BtnA, Input::Button::B }}
 };
 
 LEDService::LEDService() : Threaded("LED2", 4096, 5, 1), stateQueue(6), evts(6){
@@ -214,7 +216,11 @@ void LEDService::gotoTwinkle(){
 void LEDService::gotoCtrl(){
 	clearLeds();
 
-	const auto& ctrlLeds = GameButtons.at(ctrlGame);
+	const auto it = GameButtons.find(ctrlGame);
+	if(it == GameButtons.end()){
+		return;
+	}
+	const auto& ctrlLeds = it->second;
 
 	int i = 0;
 	for(const auto& led : ctrlLeds){

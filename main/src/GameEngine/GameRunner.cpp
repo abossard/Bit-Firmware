@@ -18,6 +18,8 @@
 #include "Games/WackyStacky/WackyStacky.h"
 #include "Games/Charlie/CharlieGame.h"
 #include "Games/Dusty/DustyGame.h"
+#include "Games/TowerDefense/TowerDefense.h"
+#include "Games/Connect4/Connect4.h"
 
 static const std::unordered_map<Games, std::function<std::unique_ptr<Game>(Sprite& canvas)>> Launcher{
 		{ Games::MrBee,      [](Sprite& canvas){ return std::make_unique<Flappy>(canvas); } },
@@ -37,7 +39,9 @@ static const std::unordered_map<Games, std::function<std::unique_ptr<Game>(Sprit
 		{ Games::WackyStacky,   [](Sprite& canvas){ return std::make_unique<WackyStacky::WackyStacky>(canvas); } },
 		{ Games::Sparkly,	 [](Sprite& canvas){ return std::make_unique<Sparkly::Sparkly>(canvas); } },
 		{ Games::Charlie,   [](Sprite& canvas){ return std::make_unique<CharlieGame::CharlieGame>(canvas); } },
-		{ Games::Dusty,   [](Sprite& canvas){ return std::make_unique<DustyGame::DustyGame>(canvas); } }
+		{ Games::Dusty,   [](Sprite& canvas){ return std::make_unique<DustyGame::DustyGame>(canvas); } },
+		{ Games::TowerDefense, [](Sprite& canvas){ return std::make_unique<TDGame::TowerDefense>(canvas); } },
+		{ Games::Connect4, [](Sprite& canvas){ return std::make_unique<Connect4Game::Connect4>(canvas); } }
 };
 
 GameRunner::GameRunner(Display& display, Allocator* alloc) : display(display), alloc(alloc){

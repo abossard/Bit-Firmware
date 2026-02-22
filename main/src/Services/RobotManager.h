@@ -29,6 +29,8 @@ enum class Games : uint8_t {
 	Planck,
 	Dusty,
 	Sparkly,
+	TowerDefense,
+	Connect4,
 	COUNT
 };
 
@@ -62,6 +64,8 @@ static const lv_color_t GameTextColors[] = {
 		lv_color_black(),
 		lv_color_black(),
 		lv_color_black(),
+		lv_color_white(),
+		lv_color_white(),
 		lv_color_white(),
 		lv_color_white()
 };
@@ -145,8 +149,9 @@ static constexpr const char* GameIcons[] = {
 		"Fred",
 		"Planck",
 		"Dusty",
-		"Sparkly"
-		/*TODO add new game icons content*/
+		"Sparkly",
+		"Resis",
+		"Resis"
 };
 
 // Ordered by pet (enum Pet)
